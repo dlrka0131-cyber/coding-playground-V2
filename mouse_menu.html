@@ -32,34 +32,19 @@
             transition: transform .18s ease, box-shadow .18s ease;
             cursor: pointer;
         }
-        /* 고르면(마우스를 올리면) 카드 색으로 빛나기 */
+        /* 고르면(마우스를 올리면) 카드 색으로 은은하게 빛나기 */
         .spot:hover, .spot:focus-visible {
             transform: translateY(-2.5%) scale(1.04);
-            box-shadow: 0 0 0 5px var(--glow), 0 0 36px 14px var(--glow-soft), 0 18px 30px rgba(120, 100, 60, .2);
-            animation: glow 1.4s ease-in-out infinite;
+            box-shadow: 0 0 0 3px var(--glow), 0 0 18px 4px var(--glow-soft), 0 14px 24px rgba(120, 100, 60, .16);
             z-index: 2;
             outline: none;
         }
-        /* 위쪽에서 비스듬히 지나가는 반짝 빛 */
-        .spot::after {
-            content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-            background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.65) 50%, transparent 65%) no-repeat;
-            background-size: 250% 100%; background-position: 130% 0; opacity: 0;
-        }
-        .spot:hover::after, .spot:focus-visible::after { opacity: 1; animation: shine 1.4s ease-in-out infinite; }
-        @keyframes glow {
-            50% { box-shadow: 0 0 0 7px var(--glow), 0 0 64px 26px var(--glow-soft), 0 18px 30px rgba(120, 100, 60, .2); }
-        }
-        @keyframes shine { 0% { background-position: 130% 0; } 60%, 100% { background-position: -30% 0; } }
-        @media (prefers-reduced-motion: reduce) {
-            .spot:hover, .spot:focus-visible, .spot:hover::after, .spot:focus-visible::after { animation: none; }
-        }
         .spot:active { transform: translateY(0) scale(.98); }
-        .home { --r: 30% / 45%; --glow: #F0B44C; --glow-soft: rgba(240, 180, 76, .7); }
-        .c-smile  { --glow: #FFC83D; --glow-soft: rgba(255, 200, 61, .8); }
-        .c-rocket { --glow: #47C1EE; --glow-soft: rgba(71, 193, 238, .7); }
-        .c-gift   { --glow: #FF7F86; --glow-soft: rgba(255, 127, 134, .7); }
-        .c-duck   { --glow: #6CCB86; --glow-soft: rgba(108, 203, 134, .7); }
+        .home { --r: 30% / 45%; --glow: #F0B44C; --glow-soft: rgba(240, 180, 76, .35); }
+        .c-smile  { --glow: #FFC83D; --glow-soft: rgba(255, 200, 61, .4); }
+        .c-rocket { --glow: #47C1EE; --glow-soft: rgba(71, 193, 238, .35); }
+        .c-gift   { --glow: #FF7F86; --glow-soft: rgba(255, 127, 134, .35); }
+        .c-duck   { --glow: #6CCB86; --glow-soft: rgba(108, 203, 134, .35); }
 
         .footer {
             position: absolute; left: 0; right: 0; bottom: 1.2%;
