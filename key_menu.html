@@ -1,148 +1,71 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <link rel="stylesheet" href="common.css">
     <meta charset="UTF-8">
-    <title>키보드 연습 메뉴</title>
+    <title>키보드 놀이터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@700&display=swap" rel="stylesheet">
     <style>
-body {
-            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
-            color: #5b3a8a;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            font-family: 'ONEMobilePOP', sans-serif;
+        /* 화면 전체 그림은 제미나이 시안(img/key_menu_bg.webp, 16:9).
+           그림 위에 '처음으로' 단추와 카드 5장 자리만 투명하게 얹는다.
+           자리(%)는 1280×720 기준으로 잰 값. */
+        * { box-sizing: border-box; }
+        html, body { margin: 0; height: 100%; }
+        body {
+            background: linear-gradient(#CBE7F2 0%, #E6F1F2 50%, #FDF6E9 100%);
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        .stage {
             position: relative;
+            width: min(100vw, calc(100vh * 16 / 9));
+            aspect-ratio: 16 / 9;
+            background: url('img/key_menu_bg.webp') center / 100% 100% no-repeat;
         }
+        .spot {
+            position: absolute; display: block;
+            left: calc(var(--x) * 1%); top: calc(var(--y) * 1%);
+            width: calc(var(--w) * 1%); height: calc(var(--h) * 1%);
+            /* 같은 그림을 잘라 넣어서, 올리면 카드가 그대로 쑥 올라오게 */
+            background-image: url('img/key_menu_bg.webp');
+            background-size: calc(10000% / var(--w)) calc(10000% / var(--h));
+            background-position: calc(var(--x) / (100 - var(--w)) * 100%) calc(var(--y) / (100 - var(--h)) * 100%);
+            border-radius: var(--r, 12% / 7.5%);
+            transition: transform .18s ease, box-shadow .18s ease;
+            cursor: pointer;
+        }
+        /* 고르면(마우스를 올리면) 카드 색으로 은은하게 빛나기 */
+        .spot:hover, .spot:focus-visible {
+            transform: translateY(-2.5%) scale(1.04);
+            box-shadow: 0 0 0 3px var(--glow), 0 0 18px 4px var(--glow-soft), 0 14px 24px rgba(120, 100, 60, .16);
+            z-index: 2;
+            outline: none;
+        }
+        .spot:active { transform: translateY(0) scale(.98); }
+        .home { --r: 8% / 30%; --glow: #F0B44C; --glow-soft: rgba(240, 180, 76, .35); }
+        .c-macaron { --glow: #FF8FB1; --glow-soft: rgba(255, 143, 177, .38); }
+        .c-star    { --glow: #FFC83D; --glow-soft: rgba(255, 200, 61, .4); }
+        .c-block   { --glow: #47C1EE; --glow-soft: rgba(71, 193, 238, .35); }
+        .c-robot   { --glow: #A47BE8; --glow-soft: rgba(164, 123, 232, .35); }
+        .c-wizard  { --glow: #6CCB86; --glow-soft: rgba(108, 203, 134, .35); }
 
-        /* 🏠 왼쪽 상단 처음으로 버튼 */
-        .home-btn {
-            background-color: #FFF;
-            color: #5b3a8a;
-            border-color: #5b3a8a;
-            box-shadow: 0 6px 0 #d8c8f5;
+        .footer {
+            position: absolute; left: 0; right: 0; bottom: 1.2%;
+            text-align: center; font-family: 'Dongle', sans-serif; font-size: clamp(18px, 1.6vw, 27px); line-height: 1;
+            color: #8C8A74;
         }
-
-        /* 큰 제목 섹션 */
-        .header-section { text-align: center; margin-top: 80px; margin-bottom: 20px; }
-        .main-title { font-size: 70px; color: #5b3a8a; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 15px; }
-        .sub-desc { font-size: 22px; background: white; padding: 12px 25px; border-radius: 40px; color: #4a3f95; display: inline-block; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-
-        /* 카드가 항상 한 줄로만 보이도록: 줄바꿈 금지 + 넘치면 가로 스크롤 */
-        .container {
-            display: flex;
-            gap: 20px;
-            margin-top: 30px;
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            justify-content: center;
-            max-width: 1400px;
-            padding: 10px;
-        }
-
-        .card {
-            flex: 0 0 auto;
-            width: 210px;
-            height: 260px;
-            background: white;
-            border-radius: 50px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 30px rgba(91, 58, 138, 0.15);
-            text-decoration: none;
-            transition: 0.3s;
-            position: relative;
-            border: 3px solid #e5deff;
-        }
-        .card:hover {
-            transform: translateY(-8px);
-            background-color: #faf8ff;
-            box-shadow: 0 20px 40px rgba(91, 58, 138, 0.3);
-            border-color: #5b3a8a;
-        }
-
-        /* 카드 상단 이름표(태그) 글씨 및 여백 축소 */
-        .badge {
-            position: absolute;
-            top: 20px;
-            background-color: #f3edff;
-            color: #5b3a8a;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 16px;
-            font-weight: bold;
-        }
-
-        .icon { font-size: 70px; margin-top: 20px; margin-bottom: 10px; }
-        .title {
-            font-size: 22px;
-            color: #5b3a8a;
-            font-family: 'ONEMobilePOP', sans-serif;
-        }
+        .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     </style>
 </head>
 <body>
-
-    <a href="index.html" class="home-btn">🏠 처음으로</a>
-
-    <!-- 큰 제목 섹션 -->
-    <div class="header-section">
-        <div class="main-title">⌨️ 키보드 놀이터</div>
-        <div class="sub-desc">어떤 키보드 마법을 연습해 볼까요? 원하는 놀이를 골라보세요!</div>
-    </div>
-
-    <div class="container">
-        <!-- 방금 만든 자유 연습용 키보드 (맨 처음 위치) -->
-        <a href="key_macaron.html" class="card">
-            <div class="badge">자유 놀이</div>
-            <div class="icon">👆</div> <!-- 피아노 건반에서 손가락 누르기 아이콘으로 변경 -->
-            <div class="title">마카롱 키보드 </div>
-        </a>
-
-        <!-- 타자 연습 -->
-        <a href="key_macaron_typing.html" class="card">
-            <div class="badge">3분 챌린지</div>
-            <div class="icon">⏱️</div>
-            <div class="title">타자 연습</div>
-        </a>
-
-        <!-- 중요키 연습 -->
-        <a href="key_easycontrol.html" class="card">
-            <div class="badge">기초 다지기</div>
-            <div class="icon">✨</div>
-            <div class="title">중요키 연습</div>
-        </a>
-        
-        <!-- 숫자판 연습 -->
-        <a href="key_num.html" class="card">
-            <div class="badge">숫자 정복</div>
-            <div class="icon">🔢</div>
-            <div class="title">숫자판 연습</div>
-        </a>
-        
-        <!-- 컨트롤키 연습 -->
-        <a href="key_control.html" class="card">
-            <div class="badge">고수 도전</div>
-            <div class="icon">🎮</div>
-            <div class="title">컨트롤키 연습</div>
-        </a>
-
-        <!-- 특수키 연습 -->
-        <a href="key_special.html" class="card">
-            <div class="badge">마스터 과정</div>
-            <div class="icon">🔮</div>
-            <div class="title">특수키 연습</div>
-        </a>
-    </div>
-
-    <footer class="footer" style="color: #5b3a8a;">
-        제작: 김정이 선생님 ❤️ | ⓒ 2026 Coding Playground
-    </footer>
+    <main class="stage">
+        <h1 class="sr">키보드 놀이터</h1>
+        <a class="spot home" href="index.html" style="--x:6.35; --y:11.9; --w:13; --h:9.1" aria-label="처음으로"></a>
+        <a class="spot c-macaron" href="key_macaron.html" style="--x:6.25; --y:30.5; --w:16.2; --h:56.7" aria-label="마카롱 키보드 - 자유 놀이"></a>
+        <a class="spot c-star" href="key_easycontrol.html" style="--x:24.05; --y:30.5; --w:16.2; --h:56.7" aria-label="중요키 연습 - Enter·Space·Backspace"></a>
+        <a class="spot c-block" href="key_num.html" style="--x:41.85; --y:30.5; --w:16.2; --h:56.7" aria-label="숫자판 연습 - 숫자판"></a>
+        <a class="spot c-robot" href="key_control.html" style="--x:59.65; --y:30.5; --w:16.2; --h:56.7" aria-label="컨트롤키 연습 - Ctrl"></a>
+        <a class="spot c-wizard" href="key_special.html" style="--x:77.45; --y:30.5; --w:16.2; --h:56.7" aria-label="특수키 연습 - Shift·Tab·Esc"></a>
+        <footer class="footer">제작: 김정이 선생님 | © 2026 Coding Playground</footer>
+    </main>
 
     <script>
         // ⭐️ F12(개발자 도구) 및 관련 단축키 비활성화 - 학생들이 실수로 눌러서 화면이 이상해지는 것 방지용

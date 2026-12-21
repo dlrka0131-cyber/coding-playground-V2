@@ -1,126 +1,69 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <link rel="stylesheet" href="common.css">
     <meta charset="UTF-8">
-    <title>복사 붙여넣기 연습</title>
+    <title>복사 붙여넣기 놀이터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@700&display=swap" rel="stylesheet">
     <style>
-        /* 폰트 파일 불러오기 */
-body {
-            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
-            color: #c2662f;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            min-height: 100vh;
-            margin: 0;
-            padding: 110px 0 60px 0;
-            box-sizing: border-box;
-            font-family: 'ONEMobilePOP', sans-serif;
+        /* 화면 전체 그림은 제미나이 시안(img/copy_menu_bg.webp, 16:9).
+           그림 위에 '처음으로' 단추와 카드 4장 자리만 투명하게 얹는다.
+           자리(%)는 1280×720 기준으로 잰 값. */
+        * { box-sizing: border-box; }
+        html, body { margin: 0; height: 100%; }
+        body {
+            background: linear-gradient(#CBE7F2 0%, #E6F1F2 50%, #FDF6E9 100%);
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        .stage {
             position: relative;
+            width: min(100vw, calc(100vh * 16 / 9));
+            aspect-ratio: 16 / 9;
+            background: url('img/copy_menu_bg.webp') center / 100% 100% no-repeat;
         }
-
-        /* 🏠 왼쪽 상단 처음으로 버튼 */
-        .home-btn {
-            background-color: #FFF;
-            color: #c2662f;
-            border-color: #c2662f;
-            box-shadow: 0 6px 0 #f5c9a8;
+        .spot {
+            position: absolute; display: block;
+            left: calc(var(--x) * 1%); top: calc(var(--y) * 1%);
+            width: calc(var(--w) * 1%); height: calc(var(--h) * 1%);
+            /* 같은 그림을 잘라 넣어서, 올리면 카드가 그대로 쑥 올라오게 */
+            background-image: url('img/copy_menu_bg.webp');
+            background-size: calc(10000% / var(--w)) calc(10000% / var(--h));
+            background-position: calc(var(--x) / (100 - var(--w)) * 100%) calc(var(--y) / (100 - var(--h)) * 100%);
+            border-radius: var(--r, 12% / 7.5%);
+            transition: transform .18s ease, box-shadow .18s ease;
+            cursor: pointer;
         }
-
-        /* 큰 제목 섹션 */
-        .header-section { text-align: center; margin-bottom: 50px; }
-        .main-title { font-size: 80px; color: #c2662f; margin-bottom: 25px; display: flex; align-items: center; justify-content: center; gap: 15px; }
-        .sub-desc { font-size: 26px; background: white; padding: 15px 30px; border-radius: 40px; color: #a3552a; display: inline-block; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-
-        .container { display: flex; gap: 25px; flex-wrap: wrap; justify-content: center; max-width: 1150px; }
-
-        .card {
-            width: 250px;
-            height: 310px;
-            box-sizing: border-box;
-            background: white;
-            border-radius: 55px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 30px rgba(194, 102, 47, 0.2);
-            text-decoration: none;
-            transition: 0.3s;
-            position: relative;
-            border: 3px solid #ffe3cf;
+        /* 고르면(마우스를 올리면) 카드 색으로 은은하게 빛나기 */
+        .spot:hover, .spot:focus-visible {
+            transform: translateY(-2.5%) scale(1.04);
+            box-shadow: 0 0 0 3px var(--glow), 0 0 18px 4px var(--glow-soft), 0 14px 24px rgba(120, 100, 60, .16);
+            z-index: 2;
+            outline: none;
         }
-        .card:hover {
-            transform: translateY(-8px);
-            background-color: #fff8f2;
-            box-shadow: 0 20px 40px rgba(194, 102, 47, 0.35);
-            border-color: #c2662f;
-        }
+        .spot:active { transform: translateY(0) scale(.98); }
+        .home { --r: 8% / 30%; --glow: #F0B44C; --glow-soft: rgba(240, 180, 76, .35); }
+        .c-fish  { --glow: #FF9F43; --glow-soft: rgba(255, 159, 67, .38); }
+        .c-alien { --glow: #8E7CE8; --glow-soft: rgba(142, 124, 232, .35); }
+        .c-lion  { --glow: #E8A33C; --glow-soft: rgba(232, 163, 60, .38); }
+        .c-apple { --glow: #FF6B6B; --glow-soft: rgba(255, 107, 107, .35); }
 
-        .badge {
-            position: absolute;
-            top: 25px;
-            background-color: #ffe8d6;
-            color: #c2662f;
-            padding: 8px 20px;
-            border-radius: 20px;
-            font-size: 20px;
-            font-weight: bold;
+        .footer {
+            position: absolute; left: 0; right: 0; bottom: 1.2%;
+            text-align: center; font-family: 'Dongle', sans-serif; font-size: clamp(18px, 1.6vw, 27px); line-height: 1;
+            color: #8C8A74;
         }
-
-        .icon { font-size: 90px; margin-top: 20px; margin-bottom: 10px; }
-        .title {
-            font-size: 28px;
-            color: #c2662f;
-            font-family: 'ONEMobilePOP', sans-serif;
-        }
+        .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     </style>
 </head>
 <body>
-
-    <a href="index.html" class="home-btn">🏠 처음으로</a>
-
-    <!-- 큰 제목 섹션 -->
-    <div class="header-section">
-        <div class="main-title">📋 복사 붙여넣기 놀이터</div>
-        <div class="sub-desc">어떤 복사 마법을 연습해 볼까요? 원하는 놀이를 골라보세요!</div>
-    </div>
-
-    <div class="container">
-        <!-- 마우스 연습 카드 (기존: 붕어빵) -->
-        <a href="copy_mouse_fish.html" class="card">
-            <div class="badge">마우스 연습</div>
-            <div class="icon">🐟</div>
-            <div class="title">붕어빵 복사</div>
-        </a>
-        
-        <!-- 키보드 연습 카드 (기존: 외계인) -->
-        <a href="copy_key_alien.html" class="card">
-            <div class="badge">키보드 연습</div>
-            <div class="icon">👽</div>
-            <div class="title">외계인 복사</div>
-        </a>
-
-        <!-- 동물 복사 붙여넣기 카드 (추가: 마우스) -->
-        <a href="copy_mouse_animal.html" class="card">
-            <div class="badge">마우스 연습</div>
-            <div class="icon">🦁</div>
-            <div class="title">동물 복사</div>
-        </a>
-
-        <!-- 과일 복사 붙여넣기 카드 (추가: 키보드) -->
-        <a href="copy_key_fruit.html" class="card">
-            <div class="badge">키보드 연습</div>
-            <div class="icon">🍎</div>
-            <div class="title">과일 복사</div>
-        </a>
-    </div>
-
-    <footer class="footer" style="color: #c2662f;">
-        제작: 김정이 선생님 ❤️ | © 2026 Coding Playground
-    </footer>
+    <main class="stage">
+        <h1 class="sr">복사 붙여넣기 놀이터</h1>
+        <a class="spot home" href="index.html" style="--x:6.35; --y:11.9; --w:13; --h:9.1" aria-label="처음으로"></a>
+        <a class="spot c-fish" href="copy_mouse_fish.html" style="--x:6.25; --y:30.4; --w:20.5; --h:56.8" aria-label="붕어빵 복사 - 마우스 오른쪽 버튼"></a>
+        <a class="spot c-alien" href="copy_key_alien.html" style="--x:28.6; --y:30.4; --w:20.5; --h:56.8" aria-label="외계인 복사 - Ctrl+C, Ctrl+V"></a>
+        <a class="spot c-lion" href="copy_mouse_animal.html" style="--x:50.9; --y:30.4; --w:20.5; --h:56.8" aria-label="동물 복사 - 마우스 오른쪽 버튼"></a>
+        <a class="spot c-apple" href="copy_key_fruit.html" style="--x:73.3; --y:30.4; --w:20.5; --h:56.8" aria-label="과일 복사 - Ctrl+C, Ctrl+V"></a>
+        <footer class="footer">제작: 김정이 선생님 | © 2026 Coding Playground</footer>
+    </main>
 
     <script>
         // ⭐️ F12(개발자 도구) 및 관련 단축키 비활성화 - 학생들이 실수로 눌러서 화면이 이상해지는 것 방지용
