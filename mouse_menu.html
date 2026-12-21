@@ -32,14 +32,34 @@
             transition: transform .18s ease, box-shadow .18s ease;
             cursor: pointer;
         }
+        /* 고르면(마우스를 올리면) 카드 색으로 빛나기 */
         .spot:hover, .spot:focus-visible {
             transform: translateY(-2.5%) scale(1.04);
-            box-shadow: 0 18px 30px rgba(120, 100, 60, .22);
+            box-shadow: 0 0 0 5px var(--glow), 0 0 36px 14px var(--glow-soft), 0 18px 30px rgba(120, 100, 60, .2);
+            animation: glow 1.4s ease-in-out infinite;
             z-index: 2;
+            outline: none;
+        }
+        /* 위쪽에서 비스듬히 지나가는 반짝 빛 */
+        .spot::after {
+            content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+            background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.65) 50%, transparent 65%) no-repeat;
+            background-size: 250% 100%; background-position: 130% 0; opacity: 0;
+        }
+        .spot:hover::after, .spot:focus-visible::after { opacity: 1; animation: shine 1.4s ease-in-out infinite; }
+        @keyframes glow {
+            50% { box-shadow: 0 0 0 7px var(--glow), 0 0 64px 26px var(--glow-soft), 0 18px 30px rgba(120, 100, 60, .2); }
+        }
+        @keyframes shine { 0% { background-position: 130% 0; } 60%, 100% { background-position: -30% 0; } }
+        @media (prefers-reduced-motion: reduce) {
+            .spot:hover, .spot:focus-visible, .spot:hover::after, .spot:focus-visible::after { animation: none; }
         }
         .spot:active { transform: translateY(0) scale(.98); }
-        .spot:focus-visible { outline: 4px solid #4FA3E0; outline-offset: 4px; }
-        .home { --r: 30% / 45%; }
+        .home { --r: 30% / 45%; --glow: #F0B44C; --glow-soft: rgba(240, 180, 76, .7); }
+        .c-smile  { --glow: #FFC83D; --glow-soft: rgba(255, 200, 61, .8); }
+        .c-rocket { --glow: #47C1EE; --glow-soft: rgba(71, 193, 238, .7); }
+        .c-gift   { --glow: #FF7F86; --glow-soft: rgba(255, 127, 134, .7); }
+        .c-duck   { --glow: #6CCB86; --glow-soft: rgba(108, 203, 134, .7); }
 
         .footer {
             position: absolute; left: 0; right: 0; bottom: 1.2%;
@@ -53,10 +73,10 @@
     <main class="stage">
         <h1 class="sr">마우스 놀이터</h1>
         <a class="spot home" href="index.html" style="--x:6.25; --y:11.9; --w:13.1; --h:9.2" aria-label="처음으로"></a>
-        <a class="spot" href="mouse_smile.html" style="--x:6.25; --y:30.3; --w:20.5; --h:56.9" aria-label="스마일 깨우기 - 더블클릭"></a>
-        <a class="spot" href="mouse_shuttle.html" style="--x:28.6; --y:30.3; --w:20.5; --h:56.9" aria-label="우주선 왕복 여행 - 마우스휠"></a>
-        <a class="spot" href="mouse_treasure.html" style="--x:50.9; --y:30.3; --w:20.5; --h:56.9" aria-label="비밀의 보물상자 - 우클릭"></a>
-        <a class="spot" href="mouse_dictation.html" style="--x:73.3; --y:30.3; --w:20.5; --h:56.9" aria-label="마우스 받아쓰기 - 드래그"></a>
+        <a class="spot c-smile" href="mouse_smile.html" style="--x:6.25; --y:30.3; --w:20.5; --h:56.9" aria-label="스마일 깨우기 - 더블클릭"></a>
+        <a class="spot c-rocket" href="mouse_shuttle.html" style="--x:28.6; --y:30.3; --w:20.5; --h:56.9" aria-label="우주선 왕복 여행 - 마우스휠"></a>
+        <a class="spot c-gift" href="mouse_treasure.html" style="--x:50.9; --y:30.3; --w:20.5; --h:56.9" aria-label="비밀의 보물상자 - 우클릭"></a>
+        <a class="spot c-duck" href="mouse_dictation.html" style="--x:73.3; --y:30.3; --w:20.5; --h:56.9" aria-label="마우스 받아쓰기 - 드래그"></a>
         <footer class="footer">제작: 김정이 선생님 | © 2026 Coding Playground</footer>
     </main>
 
