@@ -304,6 +304,8 @@
         function returnLetterToPool(letterEl) {
             const char = letterEl.textContent;
             const idSuffix = Math.floor(Math.random() * 100);
+            // 지금 화면에 남아 있는 글자 자리만 피하기
+            placedRects = [...lettersPool.querySelectorAll('.letter')].map(l => ({x: parseFloat(l.style.left), y: parseFloat(l.style.top), w: 130, h: 130}));
             const newLetter = createLetter(char, idSuffix);
             placeLetterRandomly(newLetter);
             lettersPool.appendChild(newLetter);
@@ -331,7 +333,23 @@
                     el.style.left = rx + 'px'; el.style.top = ry + 'px';
                 }
             }
-            if (!placed) { el.style.left = '20px'; el.style.top = '100px'; }
+            // 자리가 모자라면 가장 덜 겹치는 곳에 놓기 ('처음으로' 버튼 자리는 피함)
+            if (!placed) {
+                const avoid = placedRects.concat({x: 0, y: 0, w: 210, h: 100});
+                const xs = [20, boardXMin - letterSize - 20, boardXMax, screenW - letterSize - 20];
+                let best = null;
+                xs.forEach(x => {
+                    x = Math.max(0, Math.min(x, screenW - letterSize));
+                    for (let y = 0; y <= screenH - letterSize; y += 10) {
+                        const cover = avoid.reduce((sum, r) => sum +
+                            Math.max(0, Math.min(x + letterSize, r.x + r.w) - Math.max(x, r.x)) *
+                            Math.max(0, Math.min(y + letterSize, r.y + r.h) - Math.max(y, r.y)), 0);
+                        if (!best || cover < best.cover) best = {x, y, cover};
+                    }
+                });
+                el.style.left = best.x + 'px'; el.style.top = best.y + 'px';
+                placedRects.push({x: best.x, y: best.y, w: letterSize, h: letterSize});
+            }
         }
 
         function checkWinCondition() {

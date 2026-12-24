@@ -105,7 +105,9 @@ const LEVELS = [
         { title:'별 그리기', desc:'붓으로 별을 그려요. 다섯 번 반복하면서 가고, 돌아요.',
           ids:['start','pen','times5','move60','rot144'], fixed:['start','pen','times5'], any:['move60','rot144'], preview:'star', cap:'가고 144도 돌기를 5번 하면 별이 돼요!' },
         { title:'숨바꼭질', desc:'나타났다 사라졌다를 반복하는 유령을 만들어요.',
-          ids:['start','loop','hide','wait05a','show','wait05b'], fixed:['start','loop','hide','wait05a','show','wait05b'], any:[], preview:'blink', cap:'숨기고 쉬고, 보이고 쉬기를 계속 반복해요!' },
+          ids:['start','loop','hide','wait05a','show','wait05b'], fixed:['start','loop','hide','wait05a','show','wait05b'], any:[],
+          alt:[['start','loop','show','wait05a','hide','wait05b']],   // 보이기부터 시작해도 같은 동작
+          preview:'blink', cap:'숨기고 쉬고, 보이고 쉬기를 계속 반복해요!' },
         { title:'로켓 발사', desc:'3, 2, 1, 출발!을 말하고 하늘로 슝 날아가게 만들어요.',
           ids:['start','s3','s2','s1','go','fly'], fixed:['start','s3','s2','s1','go','fly'], any:[], preview:'count', cap:'숫자를 세고, 출발! 한 뒤에 날아가요!' },
         { title:'동그랗게 날며 그리기', desc:'날면서 동그라미 선을 그리게 만들어요.',
@@ -139,6 +141,7 @@ const LEVELS = [
 const _t = id => BL[id].t;
 function eqCorrect(b, P) {
     const f = P.fixed.length;
+    if ((P.alt || []).some(a => a.length === b.length && a.every((x, i) => _t(b[i]) === _t(x)))) return true;
     return b.length === P.ids.length && P.fixed.every((x, i) => _t(b[i]) === _t(x)) &&
         b.slice(f).map(_t).sort().join('|') === P.any.map(_t).sort().join('|');
 }

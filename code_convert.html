@@ -240,6 +240,7 @@ function buildLevels() {
 function loadQ() {
     const L = LEVELS[lv];
     $('panel').classList.remove('done');
+    $('next').onclick = () => { qi++; loadQ(); };   // 끝 화면에서 바꾼 단추 동작을 되돌려요
     if (qi >= L.qs.length) return showResult();
     const q = L.qs[qi];
     solved = false; tries = 0; firstTry = true;
@@ -348,7 +349,7 @@ function showResult() {
     $('check').hidden = true; $('again').hidden = true; $('next').hidden = false;
     const hasNext = lv + 1 < LEVELS.length;
     $('next').textContent = hasNext ? '다음 단계 ▶' : '처음부터 다시 ▶';
-    $('next').onclick = () => { qi = 0; lv = hasNext ? lv + 1 : 0; $('next').onclick = () => { qi++; loadQ(); }; buildLevels(); loadQ(); };
+    $('next').onclick = () => { qi = 0; lv = hasNext ? lv + 1 : 0; buildLevels(); loadQ(); };
 }
 
 // ---------- 정답 축하 ----------
