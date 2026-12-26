@@ -1,81 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <title>마우스 놀이터</title>
-    <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@700&display=swap" rel="stylesheet">
-    <style>
-        /* 화면 전체 그림은 제미나이 시안(img/mouse_menu_bg.webp, 16:9).
-           그림 위에 '처음으로' 단추와 카드 4장 자리만 투명하게 얹는다.
-           자리(%)는 1280×720 기준으로 잰 값. */
-        * { box-sizing: border-box; }
-        html, body { margin: 0; height: 100%; }
-        body {
-            background: linear-gradient(#CBE7F2 0%, #E6F1F2 50%, #FDF6E9 100%);
-            display: flex; align-items: center; justify-content: center; overflow: hidden;
-        }
-        .stage {
-            position: relative;
-            width: min(100vw, calc(100vh * 16 / 9));
-            aspect-ratio: 16 / 9;
-            background: url('img/mouse_menu_bg.webp') center / 100% 100% no-repeat;
-        }
-        .spot {
-            position: absolute; display: block;
-            left: calc(var(--x) * 1%); top: calc(var(--y) * 1%);
-            width: calc(var(--w) * 1%); height: calc(var(--h) * 1%);
-            /* 같은 그림을 잘라 넣어서, 올리면 카드가 그대로 쑥 올라오게 */
-            background-image: url('img/mouse_menu_bg.webp');
-            background-size: calc(10000% / var(--w)) calc(10000% / var(--h));
-            background-position: calc(var(--x) / (100 - var(--w)) * 100%) calc(var(--y) / (100 - var(--h)) * 100%);
-            border-radius: var(--r, 12% / 7.5%);
-            transition: transform .18s ease, box-shadow .18s ease;
-            cursor: pointer;
-        }
-        /* 고르면(마우스를 올리면) 카드 색으로 은은하게 빛나기 */
-        .spot:hover, .spot:focus-visible {
-            transform: translateY(-2.5%) scale(1.04);
-            box-shadow: 0 0 0 3px var(--glow), 0 0 18px 4px var(--glow-soft), 0 14px 24px rgba(120, 100, 60, .16);
-            z-index: 2;
-            outline: none;
-        }
-        .spot:active { transform: translateY(0) scale(.98); }
-        .home { --r: 8% / 23%; --glow: #F0B44C; --glow-soft: rgba(240, 180, 76, .35); }
-        .c-smile  { --glow: #FFC83D; --glow-soft: rgba(255, 200, 61, .4); }
-        .c-rocket { --glow: #47C1EE; --glow-soft: rgba(71, 193, 238, .35); }
-        .c-gift   { --glow: #FF7F86; --glow-soft: rgba(255, 127, 134, .35); }
-        .c-duck   { --glow: #6CCB86; --glow-soft: rgba(108, 203, 134, .35); }
+<meta charset="utf-8">
+<title>마우스 놀이터</title>
 
-        .footer {
-            position: absolute; left: 0; right: 0; bottom: 1.2%;
-            text-align: center; font-family: 'Dongle', sans-serif; font-size: clamp(18px, 1.6vw, 27px); line-height: 1;
-            color: #8C8A74;
-        }
-        .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    </style>
+<link rel="canonical" href="https://lalaclass.github.io/coding-playground-V2/mouse_menu.html">
+<script>location.replace('https://lalaclass.github.io/coding-playground-V2/mouse_menu.html' + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://lalaclass.github.io/coding-playground-V2/mouse_menu.html"></noscript>
 </head>
-<body>
-    <main class="stage">
-        <h1 class="sr">마우스 놀이터</h1>
-        <a class="spot home" href="index.html" style="--x:6.3; --y:12.1; --w:13; --h:8.3" aria-label="처음으로"></a>
-        <a class="spot c-smile" href="mouse_smile.html" style="--x:6.25; --y:30.3; --w:20.5; --h:56.9" aria-label="스마일 깨우기 - 더블클릭"></a>
-        <a class="spot c-rocket" href="mouse_shuttle.html" style="--x:28.6; --y:30.3; --w:20.5; --h:56.9" aria-label="우주선 왕복 여행 - 마우스휠"></a>
-        <a class="spot c-gift" href="mouse_treasure.html" style="--x:50.9; --y:30.3; --w:20.5; --h:56.9" aria-label="비밀의 보물상자 - 우클릭"></a>
-        <a class="spot c-duck" href="mouse_dictation.html" style="--x:73.3; --y:30.3; --w:20.5; --h:56.9" aria-label="마우스 받아쓰기 - 드래그"></a>
-        <footer class="footer">제작: 김정이 선생님 | © 2026 Coding Playground</footer>
-    </main>
-
-    <script>
-        // ⭐️ F12(개발자 도구) 및 관련 단축키 비활성화 - 학생들이 실수로 눌러서 화면이 이상해지는 것 방지용
-        document.addEventListener('keydown', function (e) {
-            if (
-                e.key === 'F12' ||
-                (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) ||
-                (e.ctrlKey && (e.key === 'U' || e.key === 'u'))
-            ) {
-                e.preventDefault();
-            }
-        });
-    </script>
-</body>
+<body><p><a href="https://lalaclass.github.io/coding-playground-V2/mouse_menu.html">주소가 바뀌었어요. 새 주소로 가기</a></p></body>
 </html>

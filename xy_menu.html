@@ -1,119 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <title>좌표 탐험대</title>
-    <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@700&display=swap" rel="stylesheet">
-    <style>
-        /* 화면 전체 그림은 제미나이 시안(img/xy_menu_bg.webp, 16:9, 여행 지도).
-           그림 위에 '처음으로' 단추와 핀 7개 자리만 투명하게 얹는다.
-           핀은 깃발+동그란 몸+뾰족 끝 모양으로 오려서, 빛도 핀 모양을 따라가게 한다.
-           자리(%)는 1920×1080 그림 기준으로 잰 값. */
-        * { box-sizing: border-box; }
-        html, body { margin: 0; height: 100%; }
-        body {
-            background: linear-gradient(#CBE7F2 0%, #E6F1F2 50%, #FDF6E9 100%);
-            display: flex; align-items: center; justify-content: center; overflow: hidden;
-        }
-        .stage {
-            position: relative;
-            width: min(100vw, calc(100vh * 16 / 9));
-            aspect-ratio: 16 / 9;
-            background: url('img/xy_menu_bg.webp') center / 100% 100% no-repeat;
-        }
-        .spot {
-            position: absolute; display: block;
-            left: calc(var(--x) * 1%); top: calc(var(--y) * 1%);
-            width: calc(var(--w) * 1%); height: calc(var(--h) * 1%);
-            transition: transform .18s ease, filter .18s ease;
-            cursor: pointer; outline: none;
-        }
-        /* 같은 그림을 잘라 넣어서, 올리면 핀이 그대로 쑥 올라오게 */
-        .spot i {
-            position: absolute; inset: 0; display: block;
-            background-image: url('img/xy_menu_bg.webp');
-            background-size: calc(10000% / var(--w)) calc(10000% / var(--h));
-            background-position: calc(var(--x) / (100 - var(--w)) * 100%) calc(var(--y) / (100 - var(--h)) * 100%);
-            border-radius: var(--r, 0);
-        }
-        .pin i { clip-path: url(#pinShape); }
-        .p3 i, .p4 i, .p5 i { clip-path: url(#pinKeys); }
-        .p7 i { clip-path: url(#pinNums); }
-        /* 고르면(마우스를 올리면) 핀 모양을 따라 카드 색으로 은은하게 빛나기 */
-        .spot:hover, .spot:focus-visible {
-            transform: translateY(-2.5%) scale(1.04);
-            filter: drop-shadow(0 0 1.5px var(--glow)) drop-shadow(0 0 2px var(--glow)) drop-shadow(0 0 12px var(--glow-soft));
-            z-index: 2;
-        }
-        .spot:active { transform: translateY(0) scale(.98); }
-        .home { --r: 8% / 30%; --glow: #F0B44C; --glow-soft: rgba(240, 180, 76, .45); }
-        .p1 { --glow: #F0657A; --glow-soft: rgba(240, 101, 122, .4); }
-        .p2 { --glow: #F5A03C; --glow-soft: rgba(245, 160, 60, .4); }
-        .p3 { --glow: #E85D75; --glow-soft: rgba(232, 93, 117, .4); }
-        .p4 { --glow: #4BAFC6; --glow-soft: rgba(75, 175, 198, .4); }
-        .p5 { --glow: #7DBE5A; --glow-soft: rgba(125, 190, 90, .4); }
-        .p6 { --glow: #F5A03C; --glow-soft: rgba(245, 160, 60, .4); }
-        .p7 { --glow: #4BAFC6; --glow-soft: rgba(75, 175, 198, .4); }
+<meta charset="utf-8">
+<title>좌표 탐험대</title>
 
-        .footer {
-            position: absolute; left: 0; right: 0; bottom: 1.2%;
-            text-align: center; font-family: 'Dongle', sans-serif; font-size: clamp(18px, 1.6vw, 27px); line-height: 1;
-            color: #8C8A74;
-        }
-        .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    </style>
+<link rel="canonical" href="https://lalaclass.github.io/coding-playground-V2/xy_menu.html">
+<script>location.replace('https://lalaclass.github.io/coding-playground-V2/xy_menu.html' + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://lalaclass.github.io/coding-playground-V2/xy_menu.html"></noscript>
 </head>
-<body>
-    <main class="stage">
-        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-            <!-- 핀 모양(깃발+동그란 몸+뾰족 끝+번호 동그라미). 키캡이 몸 밖으로 나오는 핀은 그 자리를 더 넓게 -->
-            <clipPath id="pinShape" clipPathUnits="objectBoundingBox">
-                <ellipse cx=".5" cy=".514" rx=".485" ry=".352"/>
-                <polygon points=".35,.78 .65,.78 .645,.84 .60,.90 .55,.96 .5,.985 .45,.96 .40,.90 .355,.84"/>
-                <rect x=".478" y="0" width=".044" height=".2"/>
-                <polygon points=".515,.04 .665,.075 .515,.10"/>
-                <ellipse cx=".167" cy=".258" rx=".145" ry=".105"/>
-            </clipPath>
-            <clipPath id="pinKeys" clipPathUnits="objectBoundingBox">
-                <ellipse cx=".5" cy=".514" rx=".485" ry=".352"/>
-                <polygon points=".35,.78 .65,.78 .645,.84 .60,.90 .55,.96 .5,.985 .45,.96 .40,.90 .355,.84"/>
-                <rect x=".478" y="0" width=".044" height=".2"/>
-                <polygon points=".515,.04 .665,.075 .515,.10"/>
-                <ellipse cx=".167" cy=".258" rx=".145" ry=".105"/>
-                <rect x=".23" y=".69" width=".54" height=".22" rx=".04"/>
-            </clipPath>
-            <clipPath id="pinNums" clipPathUnits="objectBoundingBox">
-                <ellipse cx=".5" cy=".514" rx=".485" ry=".352"/>
-                <polygon points=".35,.78 .65,.78 .645,.84 .60,.90 .55,.96 .5,.985 .45,.96 .40,.90 .355,.84"/>
-                <rect x=".478" y="0" width=".044" height=".2"/>
-                <polygon points=".515,.04 .665,.075 .515,.10"/>
-                <ellipse cx=".167" cy=".258" rx=".145" ry=".105"/>
-                <rect x=".11" y=".69" width=".78" height=".22" rx=".04"/>
-            </clipPath>
-        </svg>
-        <h1 class="sr">좌표 탐험대</h1>
-        <a class="spot home" href="index.html" style="--x:6.35; --y:11.9; --w:13; --h:9.1" aria-label="처음으로"><i></i></a>
-        <a class="spot pin p1" href="xy_x.html" style="--x:5.89; --y:31.3; --w:13.75; --h:33.7" aria-label="1번 X좌표 - 마우스"><i></i></a>
-        <a class="spot pin p2" href="xy_y.html" style="--x:17.24; --y:58.33; --w:13.75; --h:33.7" aria-label="2번 Y좌표 - 마우스"><i></i></a>
-        <a class="spot pin p3" href="xy_key_x.html" style="--x:29.22; --y:30.09; --w:13.75; --h:33.7" aria-label="3번 X좌표 키보드 - 왼쪽 오른쪽 방향키"><i></i></a>
-        <a class="spot pin p4" href="xy_key_y.html" style="--x:43.12; --y:45.37; --w:13.75; --h:33.7" aria-label="4번 Y좌표 키보드 - 위 아래 방향키"><i></i></a>
-        <a class="spot pin p5" href="xy_key.html" style="--x:57.19; --y:60.46; --w:13.75; --h:33.7" aria-label="5번 XY좌표 키보드 - 네 방향키"><i></i></a>
-        <a class="spot pin p6" href="xy.html" style="--x:67.86; --y:31.3; --w:13.75; --h:33.7" aria-label="6번 별 찾기 - 마우스"><i></i></a>
-        <a class="spot pin p7" href="xy_write.html" style="--x:80.73; --y:53.52; --w:13.75; --h:33.7" aria-label="7번 삐약이 좌표여행 - 숫자 키"><i></i></a>
-        <footer class="footer">제작: 김정이 선생님 | © 2026 Coding Playground</footer>
-    </main>
-
-    <script>
-        // ⭐️ F12(개발자 도구) 및 관련 단축키 비활성화 - 학생들이 실수로 눌러서 화면이 이상해지는 것 방지용
-        document.addEventListener('keydown', function (e) {
-            if (
-                e.key === 'F12' ||
-                (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) ||
-                (e.ctrlKey && (e.key === 'U' || e.key === 'u'))
-            ) {
-                e.preventDefault();
-            }
-        });
-    </script>
-</body>
+<body><p><a href="https://lalaclass.github.io/coding-playground-V2/xy_menu.html">주소가 바뀌었어요. 새 주소로 가기</a></p></body>
 </html>

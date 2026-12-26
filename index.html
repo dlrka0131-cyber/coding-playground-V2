@@ -1,81 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <title>코딩 놀이터</title>
-    <link rel="preload" as="image" href="img/index_bg.webp">
-    <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@700&display=swap" rel="stylesheet">
-    <style>
-        /* 첫 화면 그림(제미나이 시안, 21:9) 위에 카드 자리만 투명하게 얹는다.
-           그림은 창 높이에 맞추고, 창이 좁으면 양옆 배경만 잘린다(제목·카드는 가운데 57% 안에 있음).
-           창이 그림보다 더 길면 양옆에 같은 그림을 뒤집어 이어 붙인다. 자리(%)는 그림 크기 2986×1280에서 잰 값. */
-        * { box-sizing: border-box; }
-        html, body { margin: 0; height: 100%; }
-        body { background: linear-gradient(#98D5EE 50%, #9CC976 50%); overflow: hidden; }
-        .stage {
-            --sh: min(100vh, calc(100vw / 1.36));
-            position: absolute; left: 50%; top: 50%;
-            height: var(--sh); width: calc(var(--sh) * 2986 / 1280);
-            transform: translate(-50%, -50%);
-            background: url('img/index_bg.webp') center / 100% 100% no-repeat;
-        }
-        .stage::before, .stage::after {
-            content: ''; position: absolute; top: 0; width: 100%; height: 100%;
-            background: inherit; transform: scaleX(-1); pointer-events: none;
-        }
-        .stage::before { right: calc(100% - 1px); }
-        .stage::after { left: calc(100% - 1px); }
-        .spot {
-            position: absolute; z-index: 1; display: block;
-            left: calc(var(--x) * 1%); top: calc(var(--y) * 1%);
-            width: calc(var(--w) * 1%); height: calc(var(--h) * 1%);
-            /* 같은 그림을 잘라 넣어서, 올리면 카드가 그대로 쑥 올라오게 */
-            background-image: url('img/index_bg.webp');
-            background-size: calc(10000% / var(--w)) calc(10000% / var(--h));
-            background-position: calc(var(--x) / (100 - var(--w)) * 100%) calc(var(--y) / (100 - var(--h)) * 100%);
-            border-radius: 11.4% / 11.9%;
-            transition: transform .18s ease, box-shadow .18s ease;
-        }
-        /* 고르면(마우스를 올리면) 카드 색으로 은은하게 빛나기 */
-        .spot:hover, .spot:focus-visible {
-            transform: translateY(-1.5%) scale(1.05);
-            box-shadow: 0 0 0 3px var(--glow), 0 0 20px 5px color-mix(in srgb, var(--glow) 40%, transparent), 0 14px 24px rgba(70, 60, 80, .2);
-            z-index: 2; outline: none;
-        }
-        .spot:active { transform: scale(.98); }
-        .footer {
-            position: absolute; left: 0; right: 0; bottom: 1%; z-index: 1;
-            text-align: center; font-family: 'Dongle', sans-serif; font-size: calc(var(--sh) * .031); line-height: 1; color: #47703A;
-        }
-        .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    </style>
-</head>
-<body>
-    <main class="stage">
-        <h1 class="sr">코딩 놀이터</h1>
-        <a class="spot" href="mouse_menu.html" style="--x:22.806; --y:35.234; --w:12.391; --h:27.578; --glow:#F2A81D" aria-label="1. 마우스 연습"></a>
-        <a class="spot" href="key_menu.html" style="--x:36.805; --y:35.234; --w:12.391; --h:27.578; --glow:#F4585C" aria-label="2. 키보드 연습"></a>
-        <a class="spot" href="copy_menu.html" style="--x:50.804; --y:35.234; --w:12.391; --h:27.578; --glow:#3590E8" aria-label="3. 복사 붙여넣기"></a>
-        <a class="spot" href="xy_menu.html" style="--x:64.802; --y:35.234; --w:12.391; --h:27.578; --glow:#9163E0" aria-label="4. 좌표 연습"></a>
-        <a class="spot" href="entry_code.html" style="--x:22.806; --y:66.094; --w:12.391; --h:27.578; --glow:#36B57F" aria-label="5. 엔트리 코드"></a>
-        <a class="spot" href="code_convert.html" style="--x:36.805; --y:66.094; --w:12.391; --h:27.578; --glow:#F5822B" aria-label="6. 코드로 바꾸기"></a>
-        <a class="spot" href="entry_quiz.html" style="--x:50.804; --y:66.094; --w:12.391; --h:27.578; --glow:#1FA5A5" aria-label="7. 엔트리 퀴즈"></a>
-        <a class="spot" href="mc_menu.html" style="--x:64.802; --y:66.094; --w:12.391; --h:27.578; --glow:#D04FBC" aria-label="8. 마크 명령어"></a>
-        <footer class="footer">제작: 김정이 선생님 ❤️ | © 2026 Coding Playground</footer>
-    </main>
+<meta charset="utf-8">
+<title>코딩 놀이터</title>
 
-<script>
-        // ⭐️ F12(개발자 도구) 및 관련 단축키 비활성화 - 학생들이 실수로 눌러서 화면이 이상해지는 것 방지용
-        document.addEventListener('keydown', function (e) {
-            if (
-                e.key === 'F12' ||
-                (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) ||
-                (e.ctrlKey && (e.key === 'U' || e.key === 'u'))
-            ) {
-                e.preventDefault();
-            }
-        });
-    </script>
-<script src="/coding-club/home.js"></script>
-</body>
+<link rel="canonical" href="https://lalaclass.github.io/coding-playground-V2/">
+<script>location.replace('https://lalaclass.github.io/coding-playground-V2/' + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://lalaclass.github.io/coding-playground-V2/"></noscript>
+</head>
+<body><p><a href="https://lalaclass.github.io/coding-playground-V2/">주소가 바뀌었어요. 새 주소로 가기</a></p></body>
 </html>
